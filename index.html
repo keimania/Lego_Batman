@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>레고 배트맨: 레거시 오브 더 다크 나이트 — PC판 한국어 완전 공략</title>
+  <meta name="description" content="PC판 기준 레고 배트맨: 레거시 오브 더 다크 나이트(LEGO Batman: Legacy of the Dark Knight) 한국어 완전 공략. 메인 미션, 보스 8인, 100% 수집품, 레드 브릭 23종, 사이드 미션, PC 키보드·마우스 조작법, 그래픽 최적화, 배트맨 영화·코믹스 패러디 대백과.">
+  <meta name="theme-color" content="#090c12">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" type="image/svg+xml" href="./assets/bat-icon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="spoiler-shield">
+  <a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+  <!-- Top Sticky Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#overview" class="brand" data-tab-link="overview">
+        <img src="./assets/bat-icon.svg" alt="" class="brand-icon" width="36" height="36">
+        <span class="brand-text">
+          <span class="brand-title">레고 배트맨: 레거시 오브 더 다크 나이트</span>
+          <span class="brand-sub">PC판 한국어 완전 공략 · 100% 트래커</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="btn-glossary" aria-label="한영 공식 용어 사전 열기" title="한·영 용어 사전">
+          <span aria-hidden="true">📖</span>
+          <span class="btn-label">용어사전</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-spoiler" aria-pressed="true" aria-label="스포일러 가리기 전환" title="후반부 스포일러 가리기">
+          <span aria-hidden="true">🛡️</span>
+          <span class="btn-label">스포방지</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-theme" aria-label="라이트 또는 다크 테마 전환" title="테마 전환">
+          <span aria-hidden="true" id="theme-icon">🌙</span>
+          <span class="btn-label" id="theme-label">다크</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop / Wide Tablet Navigation -->
+    <nav class="desktop-nav" aria-label="공략 주요 섹션">
+      <div class="desktop-nav-inner" role="tablist">
+        <button type="button" class="nav-tab" role="tab" data-tab="overview" aria-selected="true" aria-controls="panel-overview">🦇 홈 · 로드맵</button>
+        <button type="button" class="nav-tab" role="tab" data-tab="missions" aria-selected="false" aria-controls="panel-missions">🗺️ 메인 미션 · 보스</button>
+        <button type="button" class="nav-tab" role="tab" data-tab="collectibles" aria-selected="false" aria-controls="panel-collectibles">🧱 수집품 · 100%</button>
+        <button type="button" class="nav-tab" role="tab" data-tab="sides" aria-selected="false" aria-controls="panel-sides">❓ 사이드 미션</button>
+        <button type="button" class="nav-tab" role="tab" data-tab="controls" aria-selected="false" aria-controls="panel-controls">⌨️ PC 조작 · 팁</button>
+        <button type="button" class="nav-tab" role="tab" data-tab="lore" aria-selected="false" aria-controls="panel-lore">🎬 패러디 · 로어</button>
+      </div>
+    </nav>
+
+    <div class="progress-strip" aria-hidden="true">
+      <div class="progress-strip-fill" id="header-progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content" class="main-wrap">
+    <!-- Global Instant Search -->
+    <section class="search-bar-wrap" aria-label="공략 통합 검색">
+      <div class="search-input-box">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <label for="global-search" class="sr-only">미션, 보스, 레드 브릭, 캐릭터, 구역, 이스터 에그 검색</label>
+        <input
+          type="search"
+          id="global-search"
+          class="search-input"
+          placeholder="검색: 조커, 해커랭, 514, 레드 브릭, 맷 베리, 통신 타워, 99콤보..."
+          autocomplete="off"
+        >
+        <button type="button" id="search-clear" class="search-clear" aria-label="검색어 지우기">✕</button>
+      </div>
+      <div id="search-results-panel" class="search-results-panel" aria-live="polite">
+        <div class="search-results-header">
+          <strong id="search-results-count">검색 결과</strong>
+          <span>항목을 탭하면 해당 섹션으로 이동합니다</span>
+        </div>
+        <div id="search-result-list" class="search-result-list"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 1: OVERVIEW & 100% ROADMAP
+         ===================================================================== -->
+    <section id="panel-overview" class="tab-panel active" role="tabpanel" aria-label="홈 및 100% 로드맵">
+      <div class="hero-card">
+        <div class="hero-badges">
+          <span class="hero-badge">PC판 (Steam / Epic) 최적화</span>
+          <span class="hero-badge cyan">국내판 공식 용어 통일</span>
+          <span class="hero-badge">모바일 · 태블릿 컴패니언</span>
+        </div>
+        <h1 class="hero-title">
+          레고 배트맨: <span class="accent">레거시 오브 더 다크 나이트</span> 완전 공략
+        </h1>
+        <p class="hero-desc">
+          TT Games의 아캄 스타일 프리플로우 전투와 오픈월드 고담 시티를 PC에서 100% 정복하기 위한 한국어 공략집입니다.
+          해외 주요 공략(IGN · PowerPyx · MapGenie · Eurogamer)의 세부 데이터를 국내판 용어로 통일하고,
+          게임하면서 스마트폰·태블릿으로 실시간 체크할 수 있게 구성했습니다.
+        </p>
+        <div class="hero-stats-grid">
+          <div class="stat-pill">
+            <div class="stat-pill-label">스토리 / 100% 플탐</div>
+            <div class="stat-pill-value"><span class="gold">12h</span> / 35h+</div>
+            <div class="stat-pill-sub">프롤로그 ~ 챕터 6 (23미션)</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-pill-label">스팀 도전 과제</div>
+            <div class="stat-pill-value"><span class="gold">64</span>개</div>
+            <div class="stat-pill-sub">놓칠 수 있는 과제 0개</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-pill-label">플레이어블 / 슈트</div>
+            <div class="stat-pill-value"><span class="gold">7</span>인 / 126벌</div>
+            <div class="stat-pill-sub">고유 장비 + 작업대 업그레이드</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-pill-label">오픈월드 구역</div>
+            <div class="stat-pill-value"><span class="gold">9</span>구역 + 케이브</div>
+            <div class="stat-pill-sub">웨인테크 200 · 퍼즐 121</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Progress Tracker -->
+      <div class="tracker-card">
+        <div class="tracker-top">
+          <h2 class="tracker-title">📊 나의 배트컴퓨터 100% 진행 트래커</h2>
+          <span class="tracker-pct" id="tracker-overall-pct">0%</span>
+        </div>
+        <div class="progress-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="tracker-overall-aria">
+          <div class="progress-bar-fill" id="tracker-overall-bar"></div>
+        </div>
+        <div class="tracker-sub-grid">
+          <div class="tracker-sub-item">
+            <span>메인 미션</span>
+            <span class="tracker-sub-count" id="count-missions">0 / 23</span>
+          </div>
+          <div class="tracker-sub-item">
+            <span>레드 브릭</span>
+            <span class="tracker-sub-count" id="count-redbricks">0 / 23</span>
+          </div>
+          <div class="tracker-sub-item">
+            <span>통신 타워·구역</span>
+            <span class="tracker-sub-count" id="count-districts">0 / 10</span>
+          </div>
+          <div class="tracker-sub-item">
+            <span>이스터 에그 빙고</span>
+            <span class="tracker-sub-count" id="count-lore">0 / 13</span>
+          </div>
+        </div>
+        <div class="tracker-tools">
+          <button type="button" class="small-btn" id="btn-export">💾 진행 내보내기 (JSON)</button>
+          <button type="button" class="small-btn" id="btn-import">📥 진행 불러오기</button>
+          <input type="file" id="import-file-input" accept="application/json" class="sr-only">
+          <button type="button" class="small-btn danger" id="btn-reset">🗑️ 체크 초기화</button>
+        </div>
+      </div>
+
+      <!-- 3-Step 100% Roadmap -->
+      <div class="section-heading">
+        <h2>🧭 100% 완전 정복 3단계 최적 로드맵</h2>
+        <p>해외 100% 공략 기준 가장 시행착오가 적은 효율 동선입니다. 놓치는 트로피/도전 과제는 단 하나도 없습니다.</p>
+      </div>
+
+      <div class="roadmap-step">
+        <span class="roadmap-num">1</span>
+        <h3>1단계: 메인 스토리 완주 — 프롤로그 ~ 챕터 6 (약 10~12시간)</h3>
+        <ul>
+          <li><strong>1회차 수집품에 집착 금지!</strong> 초반 스테이지의 상당수 웨인테크 보관함과 트로피는 후반 합류 캐릭터(배트걸 해커랭, 캣우먼 고양이, 나이트윙 전기 케이블 등)가 없으면 열 수 없습니다.</li>
+          <li>웨인테크 칩이 모이는 대로 배트케이브 작업대에서 <strong>완벽한 카운터 → 그래플 슬램(방패병 파훼) → 하이퍼 콤보 / 스터드 자석</strong>을 최우선 업그레이드하세요.</li>
+          <li>챕터 2 슈렉 백화점 등 적이 몰리는 구간에서 미리 <strong>99콤보 도전 과제</strong>를 노려두면 편합니다.</li>
+        </ul>
+      </div>
+
+      <div class="roadmap-step">
+        <span class="roadmap-num">2</span>
+        <h3>2단계: 챕터 4 이후 / 엔딩 후 통신 타워 9개 해킹 & 오픈월드 소탕</h3>
+        <ul>
+          <li>7인 전원 합류 후 <strong>배트걸의 해커랭(Hackarang)</strong>으로 고담 9개 구역의 <strong>통신 타워</strong>를 가장 먼저 전부 해킹하세요. 지도의 안개가 걷히며 거의 모든 수집품·퍼즐·트라이얼이 표시됩니다.</li>
+          <li><strong>예외 주의!</strong> <strong>배트 심볼 50개</strong>와 <strong>배트케이브 내부 20개 목표</strong>는 통신 타워로도 지도에 뜨지 않습니다. 고지대·교각 아래·간판 비계 위를 수직 탐색하세요.</li>
+          <li><strong>웨일런 존스 사건(8건)</strong>은 엄격한 순차 진행이므로 불록 형사 모자 아이콘을 따라 순서대로 처리하세요.</li>
+        </ul>
+      </div>
+
+      <div class="roadmap-step">
+        <span class="roadmap-num">3</span>
+        <h3>3단계: 배트컴퓨터 자유 플레이 회수 + 스터드 파밍 & 쇼핑 마감</h3>
+        <ul>
+          <li>배트케이브 <strong>배트컴퓨터</strong>에서 스토리 14개 수집 미션을 자유 플레이로 재진입해 빠진 레드 브릭(14개)·트로피(70개)·웨인테크 보관함(40개)을 회수합니다.</li>
+          <li><strong>AR 트라이얼 30개</strong>는 도전 과제용 5개만 금메달(Gold)을 따고, 나머지 25개는 동메달(Bronze)로 편하게 마무리할 수 있습니다.</li>
+          <li>모든 슈트·차량·배트마이트 상점 레드 브릭(9개)을 사려면 약 <strong>200만 스터드</strong>가 필요합니다. 어뮤즈먼트 마일 롤러코스터 또는 '더 파티 맨' 루프로 빠르게 파밍해 100%를 완성하세요!</li>
+        </ul>
+      </div>
+
+      <div class="callout cyan">
+        <div class="callout-title">💡 기존 레고 배트맨 시리즈와 완전히 달라진 4가지 핵심</div>
+        <ul style="margin:6px 0 0; padding-left:18px;">
+          <li><strong>정예 7인 캐릭터 + 126벌 슈트 체제:</strong> 100명의 복제 캐릭터 대신 배트맨·짐 고든·캣우먼·로빈·배트걸·나이트윙·탈리아 알 굴 7인에게 깊은 고유 장비와 스킬 트리를 집중했습니다.</li>
+          <li><strong>레드 브릭의 변화:</strong> 스터드 배율 치트가 아니라 <strong>슈트·차량 외형을 바꾸는 23종 컬러/이펙트 모디파이어</strong>입니다. (스터드 배율은 스킬 트리 '하이퍼 콤보 1~4'로 이동!)</li>
+          <li><strong>아캄 스타일 프리플로우 전투 & 다크 나이트 모드:</strong> 카운터·회피·장비 퀵파이어가 핵심이며, '다크 나이트' 난이도부터는 레고 게임 최초로 <strong>제한 목숨(게임오버)</strong>이 도입됩니다.</li>
+          <li><strong>치트 코드 폐지:</strong> 배트컴퓨터 문자 치트 대신 WB Games 계정 연동 및 실물 레고 세트(#76330~#76333) LEGO Insiders QR 리딤 코드 방식을 사용합니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 2: MAIN MISSIONS & BOSS GUIDES
+         ===================================================================== -->
+    <section id="panel-missions" class="tab-panel" role="tabpanel" aria-label="메인 미션 및 보스 공략">
+      <div class="section-heading">
+        <h2>🗺️ 메인 미션 완전 공략 (프롤로그 ~ 챕터 6)</h2>
+        <p>총 23개 핵심 미션(60 스토리 스텝 · 14개 수집 스테이지). 클리어한 미션을 체크하며 진행하세요.</p>
+      </div>
+
+      <div class="spoiler-banner">
+        🛡️ <strong>스포일러 방지 모드 켜짐:</strong> 챕터 5~6 후반부 미션과 최종 보스 내용이 흐리게 가려져 있습니다. 개별 카드를 탭하거나 상단 [스포방지] 버튼을 눌러 해제할 수 있습니다.
+      </div>
+
+      <div class="filter-row" id="chapter-filters" role="group" aria-label="챕터 필터">
+        <button type="button" class="chip active" data-chapter="all">전체 보기</button>
+        <button type="button" class="chip" data-chapter="prologue">프롤로그</button>
+        <button type="button" class="chip" data-chapter="ch1">챕터 1</button>
+        <button type="button" class="chip" data-chapter="ch2">챕터 2</button>
+        <button type="button" class="chip" data-chapter="ch3">챕터 3</button>
+        <button type="button" class="chip" data-chapter="ch4">챕터 4</button>
+        <button type="button" class="chip" data-chapter="ch5">챕터 5</button>
+        <button type="button" class="chip" data-chapter="ch6">챕터 6</button>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-bottom:12px;">
+        <button type="button" class="small-btn" id="btn-expand-chapters">▼ 모든 챕터 펼치기</button>
+        <button type="button" class="small-btn" id="btn-collapse-chapters">▲ 모두 접기</button>
+      </div>
+
+      <div id="missions-container"></div>
+
+      <!-- Boss Guides -->
+      <div class="section-heading" id="boss-section">
+        <h2>⚔️ 주요 보스 8인 집중 공략</h2>
+        <p>아캄식 프리플로우 카운터와 환경 기믹을 활용하는 보스별 핵심 파훼법입니다.</p>
+      </div>
+      <div id="bosses-container" class="grid-2"></div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 3: 100% COLLECTIBLES, RED BRICKS, DISTRICTS, SUITS & VEHICLES
+         ===================================================================== -->
+    <section id="panel-collectibles" class="tab-panel" role="tabpanel" aria-label="수집품 및 100% 가이드">
+      <div class="section-heading">
+        <h2>🧱 100% 수집품 총람</h2>
+        <p>MapGenie 및 인게임 100% 트래커 기준 전체 수집 수량입니다.</p>
+      </div>
+      <div id="collectible-totals-grid" class="summary-metrics"></div>
+
+      <!-- Red Bricks 23 -->
+      <div class="section-heading" id="redbricks-section">
+        <h2>🟥 레드 브릭 23종 완전 목록 (스토리 14 + 상점 9)</h2>
+        <p>본작의 레드 브릭은 슈트와 배트모빌 외형을 바꾸는 컬러/이펙트 모디파이어입니다. 일시정지 → 슈트/차량 커스터마이징 화면에서 모디파이어 단축키로 적용합니다.</p>
+      </div>
+      <div class="callout">
+        <div class="callout-title">🏆 레드 브릭 관련 도전 과제</div>
+        첫 레드 브릭 장착 시 <strong>"검은색으로도 나오나요? (Does it come in black?)"</strong>, 23종 전부 수집 시 <strong>"한 사람에겐 너무 과한 힘 (This is too much power for one person)"</strong> 도전 과제가 해금됩니다!
+      </div>
+      <div class="filter-row" id="redbrick-filters" role="group" aria-label="레드 브릭 필터">
+        <button type="button" class="chip active" data-rb="all">전체 23종</button>
+        <button type="button" class="chip" data-rb="story">스토리 미션 숨김 (14)</button>
+        <button type="button" class="chip" data-rb="shop">배트마이트 상점 (9)</button>
+      </div>
+      <div id="redbricks-container" class="brick-grid"></div>
+
+      <!-- 9 Districts + Radio Towers -->
+      <div class="section-heading" id="districts-section">
+        <h2>📡 고담 시티 9개 구역 · 통신 타워 위치 & 배트케이브</h2>
+        <p>챕터 4에서 <strong>배트걸(해커랭)</strong>을 얻은 뒤 아래 9개 구역의 통신 타워를 해킹하면 지도가 완전 개방됩니다.</p>
+      </div>
+      <div id="districts-container" class="grid-2"></div>
+
+      <!-- 50 Bat Symbols -->
+      <div class="section-heading">
+        <h2>🦇 배트 심볼 50개 헌팅 공략 (지도 미표시 주의!)</h2>
+      </div>
+      <div class="callout red">
+        <div class="callout-title">⚠️ 통신 타워로 절대 지도에 표시되지 않습니다!</div>
+        오픈월드 전역에 숨겨진 <strong>50개의 배트 심볼(Bat-Symbols)</strong>은 타워를 해킹해도 지도 아이콘이 생기지 않습니다.
+        <ul style="margin:6px 0 0; padding-left:18px;">
+          <li><strong>수직 탐색 필수:</strong> 도로 바닥에는 거의 없습니다. 다리 교각 아래, 고층 호텔 난간, 대형 광고판 비계 뒤, 건물 최상층 옥상을 그래플링으로 훑으세요.</li>
+          <li><strong>마일스톤 보상:</strong> 25개 달성 시 도전 과제 <em>"상징이 되는 것이 목표였어 (The idea was to be a symbol)"</em> 해금 / <strong>50개 전부 수집 시 배트케이브 명물 '티라노사우루스(T-Rex) 석상' 해금!</strong></li>
+        </ul>
+      </div>
+
+      <!-- Suits, Vehicles & Redeem Codes -->
+      <div class="section-heading">
+        <h2>🚗 배트슈트(126종) · 차량(30~33종) & 특전 리딤 코드</h2>
+        <p>스토리 진행, 사이드 미션, 배트마이트 상점(34종), 차고(27종) 외에 외부 계정 연동 및 실물 레고 세트 특전이 존재합니다.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin:0 0 8px; font-size:0.98rem;">🎁 계정 연동 무료 특전 슈트</h3>
+          <ul class="char-gadget-list">
+            <li><strong>골든 에이지 오리지널 배트슈트 (Golden Age OG):</strong> WB Games 무료 계정 생성 및 게임 연동 시 즉시 지급</li>
+            <li><strong>다크 나이츠 오브 스틸 & 블랙 랜턴 슈트:</strong> 활성화된 HBO Max 구독 계정을 WB Games 계정(게임 내 QR 또는 웹 포털)과 연동 시 지급</li>
+            <li><strong>다크 나이트 리턴즈 슈트:</strong> 디럭스 에디션 / 예약 특전</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 8px; font-size:0.98rem;">🧱 실물 레고 세트 QR 리딤 코드 등록법</h3>
+          <ul class="char-gadget-list">
+            <li><strong>#76330 배트맨 로고 세트:</strong> 골든 배트맨 의상</li>
+            <li><strong>#76331 BvS 배트모빌:</strong> 골든 배트맨 대 슈퍼맨 배트모빌 (기본 블랙 차량 먼저 해금 필요)</li>
+            <li><strong>#76332 더 배트맨(2022) 배트모빌:</strong> 골든 2022 배트모빌</li>
+            <li><strong>#76333 배트맨과 로빈 배트모빌:</strong> 골든 배트맨과 로빈 배트모빌</li>
+          </ul>
+          <p style="margin:8px 0 0; font-size:0.8rem; color:var(--text-muted);">
+            방법: 무료 <strong>LEGO Insiders</strong> 가입 → 내 컬렉션(My Collection) → 설명서 표지 QR 스캔 → 발급된 1회용 코드를 게임 메인 메뉴 <strong>코드 입력(Redeem Code)</strong>에 입력!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 4: SIDE MISSIONS & OPEN-WORLD ACTIVITIES
+         ===================================================================== -->
+    <section id="panel-sides" class="tab-panel" role="tabpanel" aria-label="사이드 미션 및 오픈월드 활동">
+      <div class="section-heading">
+        <h2>❓ 사이드 미션 & 오픈월드 액티비티 상세</h2>
+        <p>빌런 연계 퀘스트, 연쇄 탐정 수사, 121개 두뇌 퍼즐, 동물원 구출, AR 트라이얼까지 빠짐없이 정리했습니다.</p>
+      </div>
+      <div id="sides-container" class="grid-2"></div>
+
+      <div class="section-heading">
+        <h2>🧩 리들러 & 클루마스터 퍼즐 캐릭터 장비 빠른 매칭표</h2>
+        <p>퍼즐 앞에서 막힐 때 어떤 캐릭터로 전환해야 하는지 한눈에 확인하세요.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>퍼즐 기믹 / 단서</th>
+              <th>필수 캐릭터</th>
+              <th>사용 장비 & 해결 요령</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>숨겨진 발자국·암호·전선 추적</td>
+              <td><strong>배트맨</strong></td>
+              <td>탐정 모드 / UV 시야(<kbd>V</kbd>)로 벽면 코드와 연결된 전선 끝단 스캔</td>
+            </tr>
+            <tr>
+              <td>화염·유독 가스 누출·압력 스위치 고정</td>
+              <td><strong>짐 고든</strong></td>
+              <td>폼 스프레이(거품 분사기)로 화염 진화 및 톱니/스위치 고정</td>
+            </tr>
+            <tr>
+              <td>좁은 통풍구·원거리 키패드·높은 벽 등반</td>
+              <td><strong>캣우먼</strong></td>
+              <td>고양이 소환(통풍구 내부 스위치 & '야옹' 유인) + 채찍 원거리 조작</td>
+            </tr>
+            <tr>
+              <td>넓은 절벽 횡단·무거운 문 비틀어 열기</td>
+              <td><strong>로빈</strong></td>
+              <td>케이블 런처(집라인 설치 & 중량물 당기기) · 웨일런 존스 사건 문 개방</td>
+            </tr>
+            <tr>
+              <td>깜빡이는 붉은 보안 콘솔·통신 타워·벽면 설계도</td>
+              <td><strong>배트걸</strong></td>
+              <td>해커랭(보안 해킹 미니게임) + 드론(설계도 스캔 및 공중 그래플 거점)</td>
+            </tr>
+            <tr>
+              <td>전력 공급 레일·고전압 과부하 패널</td>
+              <td><strong>나이트윙</strong></td>
+              <td>일렉트로랭 & 전기 케이블 런처로 전력망 충전</td>
+            </tr>
+            <tr>
+              <td>무소음 원거리 경비 제압·레이저/감시망 돌파</td>
+              <td><strong>탈리아 알 굴</strong></td>
+              <td>독침 다트(침묵 수면) + 닌자 대시로 감지 구역 고속 통과</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 5: PC CONTROLS, CHARACTERS, COMBAT, FARMING & GRAPHICS
+         ===================================================================== -->
+    <section id="panel-controls" class="tab-panel" role="tabpanel" aria-label="PC 조작법 및 실전 팁">
+      <div class="section-heading">
+        <h2>⌨️ PC판 키보드 & 마우스 조작법</h2>
+        <p>모든 키는 [Esc → 옵션 → 마우스 및 키보드]에서 자유롭게 리매핑할 수 있습니다.</p>
+      </div>
+
+      <div class="callout emerald">
+        <div class="callout-title">🖥️ PC판 시작 전 필수 설정 3가지</div>
+        <ul style="margin:6px 0 0; padding-left:18px;">
+          <li><strong>키보드 프롬프트 고정 (PC 전용 옵션):</strong> 설정에서 <em>'키보드 프롬프트 우선 표시(Prefer Keyboard Prompts)'</em>를 켜야 컨트롤러 아이콘 대신 키보드 키가 표시됩니다.</li>
+          <li><strong>마우스 측면 버튼 리매핑 추천:</strong> 기본 <kbd>Q</kbd>(장비 퀵파이어)나 <kbd>E</kbd>(카운터)를 마우스 사이드 버튼에 배정하면 아캄식 전투 흐름이 훨씬 쾌적해집니다.</li>
+          <li><strong>감도 & 접근성 설정:</strong> 카메라 감도와 장비 조준 감도를 별도로 낮춰두고, 연타/홀드가 피곤하다면 접근성 메뉴에서 <em>홀드 토글</em>이나 <em>QTE 자동 완료</em>를 켤 수 있습니다.</li>
+        </ul>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <h3 style="margin:0 0 8px; font-size:0.98rem;">🏃 도보 · 전투 · 탐험 조작</h3>
+          <div class="table-wrap">
+            <table class="guide-table">
+              <thead>
+                <tr><th>동작</th><th>기본 키</th><th>실전 팁</th></tr>
+              </thead>
+              <tbody id="controls-foot-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 8px; font-size:0.98rem;">🦇 배트모빌 · 차량 조작</h3>
+          <div class="table-wrap">
+            <table class="guide-table">
+              <thead>
+                <tr><th>동작</th><th>기본 키</th><th>실전 팁</th></tr>
+              </thead>
+              <tbody id="controls-vehicle-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 Playable Characters & Upgrades -->
+      <div class="section-heading">
+        <h2>🦸 플레이어블 7인 캐릭터 & 작업대 최우선 업그레이드</h2>
+        <p>웨인테크 칩은 배트케이브 작업대에서, 스킬 브릭은 공용 스킬 트리에서 사용합니다.</p>
+      </div>
+      <div class="callout">
+        <div class="callout-title">⭐ 공용 스킬 트리 0순위 추천 투자</div>
+        <strong>1) 하이퍼 콤보 1~4단계</strong> (최대 스터드 배율 ×4 해금!) →
+        <strong>2) 스터드 자석 (Stud Magnet)</strong> →
+        <strong>3) 콤보 유지 시간 & 빠른 스터드 콤보</strong> (99콤보 필수) →
+        <strong>4) 완벽한 카운터 / 회피 판정 확장</strong> →
+        <strong>5) 장면 스캔 (Scan the Scene) & 최대 체력(Big Hearted)</strong>
+      </div>
+      <div id="characters-container" class="grid-2"></div>
+
+      <!-- Combat, 99-Hit Combo & Stud Farming -->
+      <div class="section-heading">
+        <h2>💰 99콤보 달성법 & 최신 패치 기준 스터드 파밍</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin:0 0 8px; font-size:0.98rem;">🥊 프리플로우 전투 & 99콤보 공략</h3>
+          <ul class="char-gadget-list">
+            <li><strong>연타 금지, 리듬 클릭:</strong> 좌클릭을 마구 누르면 헛스윙으로 콤보가 끊깁니다. 타격 순간에 맞춰 다음 적 방향으로 마우스를 돌리며 클릭하세요.</li>
+            <li><strong>추천 장소:</strong> 적이 다수 웨이브로 나오는 <strong>챕터 2 슈렉 백화점</strong>이 99콤보('싸울 힘') 달성에 가장 수월합니다.</li>
+            <li><strong>콤보 유지 테크닉:</strong> 거리가 벌어져 타이머가 꺼지려 할 때 즉시 <strong>퀵파이어 배터랭(<kbd>Q</kbd>)</strong>이나 배트클로로 멀리 있는 적을 툭 건드려 콤보를 연장하세요.</li>
+            <li><strong>방패병 & 브루트 처리:</strong> 방패병은 배트맨 <em>그래플 슬램</em>, 총기병은 배트걸 <em>무기 해킹</em>, 브루트는 로빈 <em>브루트 테더</em>가 카운터!</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 8px; font-size:0.98rem;">💎 약 200만 스터드 고속 파밍 (패치 후)</h3>
+          <p style="margin:0 0 8px; font-size:0.83rem; color:var(--text-muted);">
+            초기 배트케이브 '스터드 보관함' 글리치는 패치되었습니다. 아래 정규 루트가 현재 가장 빠릅니다.
+          </p>
+          <ul class="char-gadget-list">
+            <li><strong>① 어뮤즈먼트 마일 롤러코스터 루프:</strong> 북부 섬 이스트 엔드의 롤러코스터에 탑승하면 자동으로 대량 스터드가 들어옵니다. 하차 직후 주변 오브젝트를 부숴 <strong>하이퍼 콤보 ×4</strong>를 유지한 채 반복 탑승하세요.</li>
+            <li><strong>② '더 파티 맨(플뤼겔하임)' 캣우먼 고속 반복:</strong> 배트컴퓨터에서 미션 재진입 → 기동력 최강인 캣우먼으로 초반 고가 스터드 노드만 털고 미션 종료 후 반복!</li>
+            <li><strong>③ 스텔스 스터드 + 스터드 자석 시너지:</strong> 오픈월드 탐색 중 은신 테이크다운과 스캐너에 뜨는 <em>스터드 보관함(Stud Caches)</em>을 꼬박꼬박 챙기세요.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4 Difficulties -->
+      <div class="section-heading">
+        <h2>🔥 4단계 난이도 비교 (다크 나이트 & 앱솔루트 모드)</h2>
+      </div>
+      <div id="difficulties-container" class="grid-2"></div>
+
+      <!-- PC Graphics Optimization & Co-op -->
+      <div class="section-heading">
+        <h2>⚙️ PC판 그래픽 최적화 & 로컬 협동(Co-op) 팁</h2>
+        <p>오픈월드 이동/배트모빌 주행 시 발생하는 스터터링(끊김)을 줄이는 커뮤니티 검증 최적 옵션입니다.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr><th>그래픽 항목</th><th>추천 설정</th><th>이유 / 체감 효과</th></tr>
+          </thead>
+          <tbody id="pc-graphics-body"></tbody>
+        </table>
+      </div>
+      <div class="callout cyan" style="margin-top:12px;">
+        <div class="callout-title">🎮 2인 로컬 협동 & Steam Remote Play Together 팁</div>
+        <ul style="margin:6px 0 0; padding-left:18px;">
+          <li>본작은 온라인 매칭 대신 <strong>2인 로컬 드롭인/드롭아웃 협동</strong>과 <strong>Steam Remote Play Together</strong>를 지원합니다.</li>
+          <li>한 명은 키보드+마우스, 한 명은 패드로 즐길 수 있으나, <strong>패드 2개(Xbox / DualSense)</strong>를 연결하면 UI 조작과 화면 분할 협동이 훨씬 매끄럽습니다.</li>
+          <li>Remote Play로 친구와 온라인 협동 시 호스트 PC는 <strong>유선 LAN + 60 FPS 고정</strong>을 해두어야 게스트 측 입력 지연과 화면 끊김을 막을 수 있습니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 6: BATMAN LORE, PARODIES & EASTER EGGS
+         ===================================================================== -->
+    <section id="panel-lore" class="tab-panel" role="tabpanel" aria-label="패러디, 코믹스 설정 및 이스터 에그">
+      <div class="section-heading">
+        <h2>🎬 배트맨 86년사 패러디 · 코믹스 설정 · 이스터 에그 대백과</h2>
+        <p>알고 플레이하면 재미가 10배로 뛰는 실사 영화 오마주, 원작 코믹스 비하인드, 성우 개그, 제4의 벽 밈을 모았습니다. 게임 속에서 직접 발견했다면 체크해 <strong>이스터 에그 빙고</strong>를 완성해 보세요!</p>
+      </div>
+
+      <div class="filter-row" id="lore-filters" role="group" aria-label="이스터 에그 카테고리 필터">
+        <button type="button" class="chip active" data-lore="all">전체 13종</button>
+        <button type="button" class="chip" data-lore="movie">🎬 실사 영화 오마주</button>
+        <button type="button" class="chip" data-lore="comics">📚 코믹스 & 설정</button>
+        <button type="button" class="chip" data-lore="meme">😂 밈 · 성우 · 애니 패러디</button>
+        <button type="button" class="chip" data-lore="game">🕹️ 아캄 & 클래식 레고</button>
+      </div>
+
+      <div id="lore-container" class="grid-2"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p style="margin:0 0 4px;"><strong>레고 배트맨: 레거시 오브 더 다크 나이트</strong> PC판 한국어 팬 공략 가이드</p>
+    <p style="margin:0;">체크리스트 진행 내역은 사용 중인 기기의 브라우저(localStorage)에 자동 저장됩니다 · 모바일/태블릿 홈 화면에 추가해 앱처럼 사용하세요.</p>
+  </footer>
+
+  <!-- Mobile / Small Tablet Fixed Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="모바일 하단 내비게이션">
+    <div class="bottom-nav-grid" role="tablist">
+      <button type="button" class="bottom-tab" role="tab" data-tab="overview" aria-selected="true">
+        <span class="bottom-tab-icon" aria-hidden="true">🦇</span>
+        <span>홈</span>
+      </button>
+      <button type="button" class="bottom-tab" role="tab" data-tab="missions" aria-selected="false">
+        <span class="bottom-tab-icon" aria-hidden="true">🗺️</span>
+        <span>미션</span>
+      </button>
+      <button type="button" class="bottom-tab" role="tab" data-tab="collectibles" aria-selected="false">
+        <span class="bottom-tab-icon" aria-hidden="true">🧱</span>
+        <span>수집</span>
+      </button>
+      <button type="button" class="bottom-tab" role="tab" data-tab="sides" aria-selected="false">
+        <span class="bottom-tab-icon" aria-hidden="true">❓</span>
+        <span>사이드</span>
+      </button>
+      <button type="button" class="bottom-tab" role="tab" data-tab="controls" aria-selected="false">
+        <span class="bottom-tab-icon" aria-hidden="true">⌨️</span>
+        <span>조작·팁</span>
+      </button>
+      <button type="button" class="bottom-tab" role="tab" data-tab="lore" aria-selected="false">
+        <span class="bottom-tab-icon" aria-hidden="true">🎬</span>
+        <span>패러디</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Floating Back to Top -->
+  <button type="button" class="fab-top" id="fab-top" aria-label="맨 위로 스크롤">↑</button>
+
+  <!-- Glossary Modal Dialog -->
+  <dialog id="glossary-modal" class="modal" aria-labelledby="glossary-modal-title">
+    <div class="modal-header">
+      <h2 id="glossary-modal-title" class="modal-title">📖 국내판 ↔ 영문판 공식 용어 대조 사전</h2>
+      <button type="button" class="icon-btn" id="btn-close-glossary" aria-label="용어 사전 닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <label for="glossary-filter" class="sr-only">용어 검색</label>
+      <input type="search" id="glossary-filter" class="glossary-search" placeholder="한글 또는 영문 용어 검색 (예: 해커랭, WayneTech, SubWayne)...">
+      <div id="glossary-list"></div>
+    </div>
+  </dialog>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

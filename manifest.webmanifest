@@ -1,0 +1,18 @@
+{
+  "name": "레고 배트맨: 레거시 오브 더 다크 나이트 공략",
+  "short_name": "레고 배트맨 공략",
+  "description": "PC판 기준 레고 배트맨: 레거시 오브 더 다크 나이트 한국어 완전 공략 · 메인 미션 · 수집품 100% · 사이드 미션 · 조작법 · 배트맨 로어 & 패러디",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./assets/bat-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
