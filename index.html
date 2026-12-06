@@ -155,7 +155,7 @@
           </div>
           <div class="tracker-sub-item">
             <span>이스터 에그 빙고</span>
-            <span class="tracker-sub-count" id="count-lore">0 / 13</span>
+            <span class="tracker-sub-count" id="count-lore">0 / 28</span>
           </div>
         </div>
         <div class="tracker-tools">
@@ -706,19 +706,48 @@
          ===================================================================== -->
     <section id="panel-lore" class="tab-panel" role="tabpanel" aria-label="패러디, 코믹스 설정 및 이스터 에그">
       <div class="section-heading">
-        <h2>🎬 배트맨 86년사 패러디 · 코믹스 설정 · 이스터 에그 대백과</h2>
-        <p>알고 플레이하면 재미가 10배로 뛰는 실사 영화 오마주, 원작 코믹스 비하인드, 성우 개그, 제4의 벽 밈을 모았습니다. 게임 속에서 직접 발견했다면 체크해 <strong>이스터 에그 빙고</strong>를 완성해 보세요!</p>
+        <h2>🎬 배트맨 86년사 패러디 · 코믹스 설정 · 이스터 에그 대백과 (28종)</h2>
+        <p>알고 플레이하면 재미가 10배로 뛰는 실사 영화 오마주, 배우 이중 메타 개그, 故 케빈 콘로이 헌정, 원작 코믹스 비하인드, 타 게임 패러디를 총망라했습니다. 게임 속에서 직접 발견했다면 체크해 <strong>28칸 이스터 에그 빙고</strong>를 완성해 보세요!</p>
       </div>
 
       <div class="filter-row" id="lore-filters" role="group" aria-label="이스터 에그 카테고리 필터">
-        <button type="button" class="chip active" data-lore="all">전체 13종</button>
-        <button type="button" class="chip" data-lore="movie">🎬 실사 영화 오마주</button>
-        <button type="button" class="chip" data-lore="comics">📚 코믹스 & 설정</button>
-        <button type="button" class="chip" data-lore="meme">😂 밈 · 성우 · 애니 패러디</button>
-        <button type="button" class="chip" data-lore="game">🕹️ 아캄 & 클래식 레고</button>
+        <button type="button" class="chip active" data-lore="all">전체 28종</button>
+        <button type="button" class="chip" data-lore="movie">🎬 영화 · 배우 패러디 (9)</button>
+        <button type="button" class="chip" data-lore="tv">📺 애니 · 헌정 · 성우 (4)</button>
+        <button type="button" class="chip" data-lore="comics">📚 코믹스 · DC 세계관 (7)</button>
+        <button type="button" class="chip" data-lore="meme">😂 밈 · 간판 · 팝컬처 (5)</button>
+        <button type="button" class="chip" data-lore="game">🕹️ 게임 · 17 이스터 에그 (3)</button>
       </div>
 
       <div id="lore-container" class="grid-2"></div>
+
+      <!-- Voice Cast & Trivia -->
+      <div class="section-heading" id="voice-cast-section">
+        <h2>🎙️ 주요 성우진 & 캐스팅 비하인드 트리비아</h2>
+        <p>영국 Side UK 스튜디오 녹음으로 완성된 특유의 영국식 코미디 감성과 1인 2역 비하인드입니다.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr><th>배역</th><th>성우</th><th>비하인드 & 감상 포인트</th></tr>
+          </thead>
+          <tbody id="voice-cast-body"></tbody>
+        </table>
+      </div>
+
+      <!-- Chapter-by-Chapter Recommended Movies & Comics -->
+      <div class="section-heading" id="media-guide-section">
+        <h2>📖 챕터별 원작 영화 · 코믹스 추천 감상 가이드</h2>
+        <p>플레이 전후로 함께 보면 모든 패러디와 대사가 200% 더 웃기고 반가워지는 챕터별 모티브 작품입니다.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr><th>챕터</th><th>핵심 모티브 원작 (영화 · 코믹스)</th><th>알고 보면 꿀잼 포인트</th></tr>
+          </thead>
+          <tbody id="chapter-media-body"></tbody>
+        </table>
+      </div>
     </section>
   </main>
 

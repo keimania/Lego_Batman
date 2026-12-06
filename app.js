@@ -640,6 +640,36 @@
         `;
       })
       .join("");
+
+    const castBody = document.getElementById("voice-cast-body");
+    if (castBody && DATA.voiceCast) {
+      castBody.innerHTML = DATA.voiceCast
+        .map(
+          (v) => `
+          <tr>
+            <td><strong>${esc(v.role)}</strong></td>
+            <td><span class="badge gold">${esc(v.actor)}</span></td>
+            <td>${esc(v.note)}</td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    const mediaBody = document.getElementById("chapter-media-body");
+    if (mediaBody && DATA.chapterMediaMap) {
+      mediaBody.innerHTML = DATA.chapterMediaMap
+        .map(
+          (m) => `
+          <tr>
+            <td><span class="badge cyan">${esc(m.chapter)}</span></td>
+            <td><strong>${esc(m.works)}</strong></td>
+            <td>${esc(m.fun)}</td>
+          </tr>
+        `
+        )
+        .join("");
+    }
   }
 
   function renderGlossary(query = "") {
@@ -911,6 +941,24 @@
         category: `로어 · ${l.badge}`,
         title: l.titleKo,
         text: `${l.source} ${l.desc}`,
+      });
+    });
+    (DATA.voiceCast || []).forEach((v) => {
+      idx.push({
+        tab: "lore",
+        targetId: "voice-cast-section",
+        category: "성우진 트리비아",
+        title: `${v.role} — ${v.actor}`,
+        text: v.note,
+      });
+    });
+    (DATA.chapterMediaMap || []).forEach((m) => {
+      idx.push({
+        tab: "lore",
+        targetId: "media-guide-section",
+        category: "원작 추천 가이드",
+        title: `${m.chapter}: ${m.works}`,
+        text: m.fun,
       });
     });
     DATA.glossary.forEach((g) => {
