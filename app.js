@@ -23,6 +23,7 @@
     activeTab: "overview",
     chapterFilter: "all",
     redBrickFilter: "all",
+    batcaveFilter: "all",
     loreFilter: "all",
   };
 
@@ -172,6 +173,27 @@
       .join("");
   }
 
+  function renderReferences() {
+    const grid = document.getElementById("references-grid");
+    if (!grid || !DATA.referenceLinks) return;
+
+    grid.innerHTML = DATA.referenceLinks
+      .map(
+        (ref) => `
+        <a class="ref-card" href="${esc(ref.url)}" target="_blank" rel="noopener noreferrer">
+          <div class="ref-card-top">
+            <span class="badge ${esc(ref.color)}">${esc(ref.badge)}</span>
+            <span class="ref-card-ext" aria-hidden="true">↗</span>
+          </div>
+          <div class="ref-card-name">${esc(ref.name)}</div>
+          <p class="ref-card-desc">${esc(ref.desc)}</p>
+          <span class="ref-card-domain">${esc(ref.domain)}</span>
+        </a>
+      `
+      )
+      .join("");
+  }
+
   function renderCollectibleTotals() {
     const grid = document.getElementById("collectible-totals-grid");
     if (!grid) return;
@@ -213,10 +235,30 @@
               </div>
               <div class="brick-loc">📍 ${esc(rb.location)}</div>
               <p class="brick-eff">${esc(rb.effect)}</p>
+              ${rb.howTo ? `<div class="collect-how"><strong>🔍 획득 공략:</strong> ${esc(rb.howTo)}</div>` : ""}
             </div>
           </article>
         `;
       })
+      .join("");
+  }
+
+  function renderStoryCollectibleTable() {
+    const body = document.getElementById("story-collect-body");
+    if (!body || !DATA.storyCollectibleTable) return;
+    body.innerHTML = DATA.storyCollectibleTable
+      .map(
+        (row) => `
+        <tr>
+          <td><span class="badge gold">${esc(row.chapter)}</span></td>
+          <td><strong>${esc(row.mission)}</strong></td>
+          <td><span class="badge red">${esc(row.redBrick)}</span></td>
+          <td>${esc(row.trophyTheme)}</td>
+          <td>${esc(row.caches)}</td>
+          <td>${esc(row.freePlayKey)}</td>
+        </tr>
+      `
+      )
       .join("");
   }
 
@@ -239,14 +281,96 @@
                   <span class="en-term" style="margin-left:0;">${esc(d.nameEn)}</span>
                 </div>
               </div>
-              <span class="badge gold">목표 ${d.points}개</span>
+              <div style="display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end;">
+                <span class="badge gold">목표 ${d.points}개</span>
+                ${d.batSymbols > 0 ? `<span class="badge red">심볼 ${d.batSymbols}</span>` : ""}
+              </div>
             </div>
+            ${d.trophySet ? `<p class="district-meta"><strong>🏆 구역 트로피 세트:</strong> ${esc(d.trophySet)}</p>` : ""}
             <p class="district-meta"><strong>📡 통신 타워:</strong> ${esc(d.tower)}</p>
             <p class="district-meta"><strong>⭐ 핵심 포인트:</strong> ${esc(d.highlights)}</p>
           </article>
         `;
       })
       .join("");
+
+    const symGrid = document.getElementById("bat-symbol-grid");
+    if (symGrid) {
+      symGrid.innerHTML = DATA.districts
+        .filter((d) => d.batSymbols > 0)
+        .map(
+          (d) => `
+          <div class="bat-symbol-chip">
+            <span>${esc(d.nameKo)}</span>
+            <strong style="color:var(--gold);">${d.batSymbols}개</strong>
+          </div>
+        `
+        )
+        .join("");
+    }
+  }
+
+  function renderBatcaveCollectibles() {
+    const container = document.getElementById("batcave-container");
+    if (!container || !DATA.batcaveCollectibles) return;
+
+    const list =
+      state.batcaveFilter === "all"
+        ? DATA.batcaveCollectibles
+        : DATA.batcaveCollectibles.filter((item) => item.group === state.batcaveFilter);
+
+    container.innerHTML = list
+      .map((item) => {
+        const checked = isChecked(item.id);
+        const tag = item.group === "cache" ? "웨인테크" : "미니키트";
+        const tagCls = item.group === "cache" ? "cyan" : "gold";
+        return `
+          <article class="batcave-item${checked ? " checked" : ""}" id="${esc(item.id)}" data-item-id="${esc(item.id)}">
+            <label class="check-wrap" aria-label="배트케이브 수집품 ${esc(item.num)} 체크">
+              <input type="checkbox" class="check-input" data-check-id="${esc(item.id)}" ${checked ? "checked" : ""}>
+            </label>
+            <div style="min-width:0; flex:1;">
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span class="badge ${tagCls}">#${esc(item.num)} ${tag}</span>
+                <span class="batcave-title">${esc(item.title)}</span>
+              </div>
+              <p class="batcave-desc">${esc(item.desc)}</p>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  function renderPuzzleDeepGuides() {
+    const wtEl = document.getElementById("waynetech-archetypes-list");
+    const rrEl = document.getElementById("riddler-rooms-list");
+
+    if (wtEl && DATA.wayneTechArchetypes) {
+      wtEl.innerHTML = DATA.wayneTechArchetypes
+        .map(
+          (item) => `
+          <div style="margin-bottom:10px;">
+            <strong style="font-size:0.88rem; color:var(--text-primary);">${esc(item.title)}</strong>
+            <p style="margin:3px 0 0; font-size:0.82rem; color:var(--text-secondary);">${esc(item.desc)}</p>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    if (rrEl && DATA.riddlerRoomSteps) {
+      rrEl.innerHTML = DATA.riddlerRoomSteps
+        .map(
+          (item) => `
+          <div style="margin-bottom:10px;">
+            <strong style="font-size:0.88rem; color:var(--text-primary);">${esc(item.step)}</strong>
+            <p style="margin:3px 0 0; font-size:0.82rem; color:var(--text-secondary);">${esc(item.desc)}</p>
+          </div>
+        `
+        )
+        .join("");
+    }
   }
 
   function renderSides() {
@@ -438,10 +562,17 @@
     const doneMissions = allMissions.filter((m) => isChecked(m.id)).length;
     const doneRedBricks = DATA.redBricks.filter((rb) => isChecked(rb.id)).length;
     const doneDistricts = DATA.districts.filter((d) => isChecked(d.id)).length;
+    const batcaveList = DATA.batcaveCollectibles || [];
+    const doneBatcave = batcaveList.filter((bc) => isChecked(bc.id)).length;
     const doneLore = DATA.loreItems.filter((l) => isChecked(l.id)).length;
 
-    const totalAll = allMissions.length + DATA.redBricks.length + DATA.districts.length + DATA.loreItems.length;
-    const doneAll = doneMissions + doneRedBricks + doneDistricts + doneLore;
+    const totalAll =
+      allMissions.length +
+      DATA.redBricks.length +
+      DATA.districts.length +
+      batcaveList.length +
+      DATA.loreItems.length;
+    const doneAll = doneMissions + doneRedBricks + doneDistricts + doneBatcave + doneLore;
     const pct = totalAll > 0 ? Math.round((doneAll / totalAll) * 100) : 0;
 
     const setTxt = (id, text) => {
@@ -453,6 +584,7 @@
     setTxt("count-missions", `${doneMissions} / ${allMissions.length}`);
     setTxt("count-redbricks", `${doneRedBricks} / ${DATA.redBricks.length}`);
     setTxt("count-districts", `${doneDistricts} / ${DATA.districts.length}`);
+    setTxt("count-batcave", `${doneBatcave} / ${batcaveList.length}`);
     setTxt("count-lore", `${doneLore} / ${DATA.loreItems.length}`);
 
     const bar = document.getElementById("tracker-overall-bar");
@@ -532,7 +664,7 @@
         targetId: rb.id,
         category: "레드 브릭",
         title: `${rb.nameKo} (${rb.nameEn})`,
-        text: `${rb.location} ${rb.cost} ${rb.effect}`,
+        text: `${rb.location} ${rb.cost} ${rb.effect} ${rb.howTo || ""}`,
       });
     });
     DATA.districts.forEach((d) => {
@@ -541,7 +673,43 @@
         targetId: d.id,
         category: "고담 구역 · 통신 타워",
         title: `${d.nameKo} (${d.nameEn})`,
-        text: `${d.tower} ${d.highlights}`,
+        text: `${d.trophySet || ""} ${d.tower} ${d.highlights}`,
+      });
+    });
+    (DATA.batcaveCollectibles || []).forEach((bc) => {
+      idx.push({
+        tab: "collectibles",
+        targetId: bc.id,
+        category: `배트케이브 #${bc.num}`,
+        title: bc.title,
+        text: bc.desc,
+      });
+    });
+    (DATA.wayneTechArchetypes || []).forEach((w) => {
+      idx.push({
+        tab: "collectibles",
+        targetId: "puzzle-deep-section",
+        category: "웨인테크 해법",
+        title: w.title,
+        text: w.desc,
+      });
+    });
+    (DATA.riddlerRoomSteps || []).forEach((r) => {
+      idx.push({
+        tab: "collectibles",
+        targetId: "puzzle-deep-section",
+        category: "리들러 퍼즐 룸",
+        title: r.step,
+        text: r.desc,
+      });
+    });
+    (DATA.referenceLinks || []).forEach((ref) => {
+      idx.push({
+        tab: "overview",
+        targetId: "references-section",
+        category: "참고 사이트",
+        title: ref.name,
+        text: `${ref.domain} ${ref.desc}`,
       });
     });
     DATA.sideMissions.forEach((s) => {
@@ -668,6 +836,11 @@
             state.redBrickFilter = "all";
             setActiveChip("#redbrick-filters", "all", "rb");
             renderRedBricks();
+          }
+          if (hit.tab === "collectibles" && state.batcaveFilter !== "all") {
+            state.batcaveFilter = "all";
+            setActiveChip("#batcave-filters", "all", "bc");
+            renderBatcaveCollectibles();
           }
           if (hit.tab === "lore" && state.loreFilter !== "all") {
             state.loreFilter = "all";
@@ -894,6 +1067,15 @@
       renderRedBricks();
     });
 
+    // Batcave collectible filter chips
+    document.getElementById("batcave-filters")?.addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn || !btn.dataset.bc) return;
+      state.batcaveFilter = btn.dataset.bc;
+      setActiveChip("#batcave-filters", state.batcaveFilter, "bc");
+      renderBatcaveCollectibles();
+    });
+
     // Lore filter chips
     document.getElementById("lore-filters")?.addEventListener("click", (e) => {
       const btn = e.target.closest(".chip");
@@ -924,11 +1106,15 @@
   }
 
   function renderAll() {
+    renderReferences();
     renderMissions();
     renderBosses();
     renderCollectibleTotals();
     renderRedBricks();
+    renderStoryCollectibleTable();
     renderDistricts();
+    renderBatcaveCollectibles();
+    renderPuzzleDeepGuides();
     renderSides();
     renderControlsAndTech();
     renderLore();

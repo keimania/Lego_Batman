@@ -150,6 +150,10 @@
             <span class="tracker-sub-count" id="count-districts">0 / 10</span>
           </div>
           <div class="tracker-sub-item">
+            <span>배트케이브 수집</span>
+            <span class="tracker-sub-count" id="count-batcave">0 / 20</span>
+          </div>
+          <div class="tracker-sub-item">
             <span>이스터 에그 빙고</span>
             <span class="tracker-sub-count" id="count-lore">0 / 13</span>
           </div>
@@ -161,6 +165,13 @@
           <button type="button" class="small-btn danger" id="btn-reset">🗑️ 체크 초기화</button>
         </div>
       </div>
+
+      <!-- Reference Websites & Interactive Maps (Home Screen) -->
+      <div class="section-heading" id="references-section">
+        <h2>🔗 참고한 주요 공략 웹사이트 & 인터랙티브 지도</h2>
+        <p>국내 공략 자료가 적은 본작의 정확도를 높이기 위해 교차 검증한 해외 대표 공략·지도 사이트입니다. 수집품 상세 좌표나 영상이 필요할 때 바로 이동하세요.</p>
+      </div>
+      <div id="references-grid" class="ref-grid"></div>
 
       <!-- 3-Step 100% Roadmap -->
       <div class="section-heading">
@@ -264,8 +275,11 @@
         <p>본작의 레드 브릭은 슈트와 배트모빌 외형을 바꾸는 컬러/이펙트 모디파이어입니다. 일시정지 → 슈트/차량 커스터마이징 화면에서 모디파이어 단축키로 적용합니다.</p>
       </div>
       <div class="callout">
-        <div class="callout-title">🏆 레드 브릭 관련 도전 과제</div>
-        첫 레드 브릭 장착 시 <strong>"검은색으로도 나오나요? (Does it come in black?)"</strong>, 23종 전부 수집 시 <strong>"한 사람에겐 너무 과한 힘 (This is too much power for one person)"</strong> 도전 과제가 해금됩니다!
+        <div class="callout-title">🏆 레드 브릭 도전 과제 & 배트마이트 상점 무한 리롤 꿀팁</div>
+        <ul style="margin:6px 0 0; padding-left:18px;">
+          <li><strong>도전 과제:</strong> 첫 레드 브릭 장착 시 <em>"검은색으로도 나오나요? (Does it come in black?)"</em>, 전부 수집 시 <em>"한 사람에겐 너무 과한 힘 (This is too much power for one person)"</em> 해금!</li>
+          <li><strong>배트마이트 상점 리롤 비법:</strong> 상점 판매 레드 브릭은 가게 <strong>정중앙 받침대</strong>에 무작위로 1개씩 진열됩니다. 찾는 브릭이 없다면 <strong>상점 밖으로 나갔다 다시 들어가기를 반복</strong>하면 즉시 상품이 교체됩니다!</li>
+        </ul>
       </div>
       <div class="filter-row" id="redbrick-filters" role="group" aria-label="레드 브릭 필터">
         <button type="button" class="chip active" data-rb="all">전체 23종</button>
@@ -274,24 +288,78 @@
       </div>
       <div id="redbricks-container" class="brick-grid"></div>
 
-      <!-- 9 Districts + Radio Towers -->
+      <!-- Story 14 Collectible Missions Breakdown -->
+      <div class="section-heading" id="story-collect-section">
+        <h2>📋 스토리 14개 수집 미션 완전 대조표 (트로피 70 · 웨인테크 40)</h2>
+        <p>1회차에 못 먹은 아이템은 엔딩 후 배트컴퓨터 자유 플레이로 아래 추천 캐릭터를 데려가 한 번에 회수하세요.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>챕터</th>
+              <th>수집 미션</th>
+              <th>레드 브릭</th>
+              <th>고유 트로피 (5개)</th>
+              <th>웨인테크</th>
+              <th>자유 플레이 추천 캐릭터</th>
+            </tr>
+          </thead>
+          <tbody id="story-collect-body"></tbody>
+        </table>
+      </div>
+
+      <!-- 9 Districts + Radio Towers + 90 Regional Trophies -->
       <div class="section-heading" id="districts-section">
-        <h2>📡 고담 시티 9개 구역 · 통신 타워 위치 & 배트케이브</h2>
-        <p>챕터 4에서 <strong>배트걸(해커랭)</strong>을 얻은 뒤 아래 9개 구역의 통신 타워를 해킹하면 지도가 완전 개방됩니다.</p>
+        <h2>📡 고담 9개 구역 · 통신 타워 · 구역 전용 10종 트로피 (총 90개)</h2>
+        <p>챕터 4 배트걸(해커랭) 합류 후 통신 타워 9개를 해킹하면 구역별 10개 세트 트로피와 대부분의 수집품이 지도에 표시됩니다.</p>
       </div>
       <div id="districts-container" class="grid-2"></div>
 
-      <!-- 50 Bat Symbols -->
-      <div class="section-heading">
-        <h2>🦇 배트 심볼 50개 헌팅 공략 (지도 미표시 주의!)</h2>
+      <!-- 50 Bat Symbols Breakdown -->
+      <div class="section-heading" id="batsymbols-section">
+        <h2>🦇 배트 심볼 50개 구역별 분포 & 헌팅 공략 (지도 미표시 주의!)</h2>
       </div>
       <div class="callout red">
         <div class="callout-title">⚠️ 통신 타워로 절대 지도에 표시되지 않습니다!</div>
-        오픈월드 전역에 숨겨진 <strong>50개의 배트 심볼(Bat-Symbols)</strong>은 타워를 해킹해도 지도 아이콘이 생기지 않습니다.
+        오픈월드 9개 구역에 숨겨진 <strong>50개의 배트 심볼(Bat-Symbols)</strong>은 타워를 해킹해도 지도 아이콘이 뜨지 않습니다.
         <ul style="margin:6px 0 0; padding-left:18px;">
           <li><strong>수직 탐색 필수:</strong> 도로 바닥에는 거의 없습니다. 다리 교각 아래, 고층 호텔 난간, 대형 광고판 비계 뒤, 건물 최상층 옥상을 그래플링으로 훑으세요.</li>
-          <li><strong>마일스톤 보상:</strong> 25개 달성 시 도전 과제 <em>"상징이 되는 것이 목표였어 (The idea was to be a symbol)"</em> 해금 / <strong>50개 전부 수집 시 배트케이브 명물 '티라노사우루스(T-Rex) 석상' 해금!</strong></li>
+          <li><strong>마일스톤 보상:</strong> 25개 달성 시 도전 과제 <em>"상징이 되는 것이 목표였어"</em> 해금 / <strong>50개 전부 수집 시 배트케이브 명물 '티라노사우루스(T-Rex) 석상' 해금!</strong></li>
         </ul>
+        <div id="bat-symbol-grid" class="bat-symbol-grid"></div>
+        <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:8px;">
+          <a href="https://mapgenie.io/lego-batman-legacy-of-the-dark-knight/maps/gotham-city" target="_blank" rel="noopener noreferrer" class="small-btn">🗺️ MapGenie 좌표 지도 열기 ↗</a>
+          <a href="https://mapmaster.io/games/lego-batman-legacy-of-the-dark-knight" target="_blank" rel="noopener noreferrer" class="small-btn">📍 MapMaster 배트 심볼 지도 ↗</a>
+        </div>
+      </div>
+
+      <!-- Batcave 20 Hidden Collectibles -->
+      <div class="section-heading" id="batcave-collect-section">
+        <h2>🏔️ 배트케이브 내부 수집품 20개 위치 완전 공략 (타워 미표시!)</h2>
+        <p>배트케이브 내부 <strong>웨인테크 보관함 10개 + 미니키트 트로피 10개</strong>는 지도에 자동 표시되지 않습니다. 아래 위치를 보고 하나씩 체크하며 회수하세요.</p>
+      </div>
+      <div class="filter-row" id="batcave-filters" role="group" aria-label="배트케이브 수집품 필터">
+        <button type="button" class="chip active" data-bc="all">전체 20개</button>
+        <button type="button" class="chip" data-bc="cache">웨인테크 보관함 (1~10)</button>
+        <button type="button" class="chip" data-bc="minikit">미니키트 트로피 (11~20)</button>
+      </div>
+      <div id="batcave-container" class="grid-2"></div>
+
+      <!-- WayneTech Caches & Riddler Puzzle Rooms Detailed Guide -->
+      <div class="section-heading" id="puzzle-deep-section">
+        <h2>🔓 웨인테크 보관함(200개) 해법 & 리들러 거울 퍼즐 룸(8곳) 공략</h2>
+        <p>오픈월드 수집 도중 막히기 쉬운 잠금 해제 기믹과 리들러 전용 퍼즐 룸 해결 원칙입니다.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin:0 0 10px; font-size:1rem; color:var(--cyan);">📦 웨인테크 보관함 4대 잠금 해법</h3>
+          <div id="waynetech-archetypes-list"></div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 10px; font-size:1rem; color:var(--emerald);">🪞 리들러 퍼즐 룸 8곳 (거울 반사 퍼즐) 공략</h3>
+          <div id="riddler-rooms-list"></div>
+        </div>
       </div>
 
       <!-- Suits, Vehicles & Redeem Codes -->
