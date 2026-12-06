@@ -194,6 +194,79 @@
       .join("");
   }
 
+  function renderUpgradeSystem() {
+    const srcEl = document.getElementById("skill-brick-sources");
+    const wtTiersEl = document.getElementById("workbench-tiers-list");
+    const combatEl = document.getElementById("skill-tree-combat");
+    const exploreEl = document.getElementById("skill-tree-exploration");
+    const wbLocBody = document.getElementById("workbench-locations-body");
+
+    if (srcEl && DATA.skillBrickSources) {
+      srcEl.innerHTML = DATA.skillBrickSources
+        .map(
+          (s) => `
+          <div style="margin-bottom:9px;">
+            <strong style="font-size:0.86rem; color:var(--text-primary);">${esc(s.title)}</strong>
+            <p style="margin:2px 0 0; font-size:0.81rem; color:var(--text-secondary);">${esc(s.desc)}</p>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    if (wtTiersEl && DATA.workbenchTiers) {
+      wtTiersEl.innerHTML = DATA.workbenchTiers
+        .map(
+          (t) => `
+          <div style="margin-bottom:10px; padding:9px 10px; border-radius:8px; background:var(--bg-elevated); border:1px solid var(--border-subtle);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
+              <strong style="font-size:0.86rem;">${esc(t.tier)}</strong>
+              <span class="badge ${esc(t.color)}">${esc(t.badge)}</span>
+            </div>
+            <p style="margin:0; font-size:0.81rem; color:var(--text-secondary);">${esc(t.desc)}</p>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    const renderSkillList = (list) =>
+      list
+        .map(
+          (sk) => `
+          <div style="padding:7px 0; border-bottom:1px solid var(--border-subtle);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong style="font-size:0.85rem;">${esc(sk.name)}</strong>
+              <span class="badge gold">${esc(sk.cost)}</span>
+            </div>
+            <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-secondary);">${esc(sk.desc)}</p>
+          </div>
+        `
+        )
+        .join("");
+
+    if (combatEl && DATA.skillTreeCombat) {
+      combatEl.innerHTML = renderSkillList(DATA.skillTreeCombat);
+    }
+    if (exploreEl && DATA.skillTreeExploration) {
+      exploreEl.innerHTML = renderSkillList(DATA.skillTreeExploration);
+    }
+
+    if (wbLocBody && DATA.workbenchLocations) {
+      wbLocBody.innerHTML = DATA.workbenchLocations
+        .map(
+          (w) => `
+          <tr>
+            <td><strong>${esc(w.name)}</strong></td>
+            <td><span class="badge cyan">${esc(w.area)}</span></td>
+            <td>${esc(w.detail)}</td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+  }
+
   function renderCollectibleTotals() {
     const grid = document.getElementById("collectible-totals-grid");
     if (!grid) return;
@@ -398,11 +471,58 @@
   }
 
   function renderControlsAndTech() {
+    const vaderMapBody = document.getElementById("vader-mapping-body");
+    const vaderDefBody = document.getElementById("vader-default-body");
+    const rxBody = document.getElementById("rx9060xt-body");
     const footBody = document.getElementById("controls-foot-body");
     const vehBody = document.getElementById("controls-vehicle-body");
     const gfxBody = document.getElementById("pc-graphics-body");
     const charWrap = document.getElementById("characters-container");
     const diffWrap = document.getElementById("difficulties-container");
+
+    if (vaderMapBody && DATA.vader5ProMapping) {
+      vaderMapBody.innerHTML = DATA.vader5ProMapping
+        .map(
+          (m) => `
+          <tr>
+            <td><kbd>${esc(m.button)}</kbd></td>
+            <td><span class="badge gold">${esc(m.mapTo)}</span></td>
+            <td>${esc(m.why)}</td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    if (vaderDefBody && DATA.vader5ProDefault) {
+      vaderDefBody.innerHTML = DATA.vader5ProDefault
+        .map(
+          (r) => `
+          <tr>
+            <td><strong>${esc(r.action)}</strong></td>
+            <td><kbd>${esc(r.btn)}</kbd></td>
+            <td>${esc(r.vehicle)}</td>
+            <td>${esc(r.note)}</td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    if (rxBody && DATA.rx9060xtSettings) {
+      rxBody.innerHTML = DATA.rx9060xtSettings
+        .map(
+          (g) => `
+          <tr>
+            <td><strong>${esc(g.setting)}</strong></td>
+            <td><span class="badge emerald">${esc(g.v16)}</span></td>
+            <td><span class="badge cyan">${esc(g.v8)}</span></td>
+            <td>${esc(g.note)}</td>
+          </tr>
+        `
+        )
+        .join("");
+    }
 
     if (footBody) {
       footBody.innerHTML = DATA.pcControlsFoot
@@ -710,6 +830,51 @@
         category: "참고 사이트",
         title: ref.name,
         text: `${ref.domain} ${ref.desc}`,
+      });
+    });
+    (DATA.skillBrickSources || []).forEach((s) => {
+      idx.push({
+        tab: "collectibles",
+        targetId: "upgrade-guide-section",
+        category: "골드 브릭 · 스킬 브릭",
+        title: s.title,
+        text: `골드 브릭 스킬 브릭 업그레이드 ${s.desc}`,
+      });
+    });
+    (DATA.skillTreeCombat || []).concat(DATA.skillTreeExploration || []).forEach((sk) => {
+      idx.push({
+        tab: "collectibles",
+        targetId: "upgrade-guide-section",
+        category: "공용 스킬 트리",
+        title: sk.name,
+        text: `골드 브릭 스킬 브릭 ${sk.desc}`,
+      });
+    });
+    (DATA.workbenchLocations || []).forEach((w) => {
+      idx.push({
+        tab: "collectibles",
+        targetId: "upgrade-guide-section",
+        category: "작업대 · 웨인테크 칩",
+        title: `${w.name} (${w.area})`,
+        text: w.detail,
+      });
+    });
+    (DATA.vader5ProMapping || []).forEach((m) => {
+      idx.push({
+        tab: "controls",
+        targetId: "input-mode-tabs",
+        category: "Vader 5 Pro 매핑",
+        title: `${m.button} → ${m.mapTo}`,
+        text: `vader pro5 베이더5프로 컨트롤러 백패들 ${m.why}`,
+      });
+    });
+    (DATA.rx9060xtSettings || []).forEach((g) => {
+      idx.push({
+        tab: "controls",
+        targetId: "gpu-section",
+        category: "RX 9060 XT 그래픽",
+        title: g.setting,
+        text: `9060xt AMD FSR 4 Adrenalin ${g.v16} ${g.v8} ${g.note}`,
       });
     });
     DATA.sideMissions.forEach((s) => {
@@ -1067,6 +1232,18 @@
       renderRedBricks();
     });
 
+    // Input device switcher (Vader 5 Pro vs Keyboard & Mouse)
+    document.getElementById("input-mode-tabs")?.addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn || !btn.dataset.inputMode) return;
+      const mode = btn.dataset.inputMode;
+      setActiveChip("#input-mode-tabs", mode, "inputMode");
+      const vaderPanel = document.getElementById("controls-vader-panel");
+      const kbmPanel = document.getElementById("controls-kbm-panel");
+      if (vaderPanel) vaderPanel.style.display = mode === "vader" ? "block" : "none";
+      if (kbmPanel) kbmPanel.style.display = mode === "kbm" ? "block" : "none";
+    });
+
     // Batcave collectible filter chips
     document.getElementById("batcave-filters")?.addEventListener("click", (e) => {
       const btn = e.target.closest(".chip");
@@ -1110,6 +1287,7 @@
     renderMissions();
     renderBosses();
     renderCollectibleTotals();
+    renderUpgradeSystem();
     renderRedBricks();
     renderStoryCollectibleTable();
     renderDistricts();

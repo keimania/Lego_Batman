@@ -71,7 +71,7 @@
           type="search"
           id="global-search"
           class="search-input"
-          placeholder="검색: 조커, 해커랭, 514, 레드 브릭, 맷 베리, 통신 타워, 99콤보..."
+          placeholder="검색: 골드 브릭, 작업대, Vader 5 Pro, 9060 XT, 해커랭, 514, 레드 브릭, 맷 베리..."
           autocomplete="off"
         >
         <button type="button" id="search-clear" class="search-clear" aria-label="검색어 지우기">✕</button>
@@ -269,6 +269,63 @@
       </div>
       <div id="collectible-totals-grid" class="summary-metrics"></div>
 
+      <!-- Gold Bricks (=Skill Bricks) & Performance Upgrade Complete Guide -->
+      <div class="section-heading" id="upgrade-guide-section">
+        <h2>🟡 골드 브릭(스킬 브릭) 획득법 & 실전 성능 업그레이드 완전 가이드</h2>
+        <p>전투력·체력·기동력·스터드 수입에 실제로 영향을 주는 2대 성장 시스템(스킬 브릭 + 웨인테크 칩)을 완전히 정리했습니다.</p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">💡 골드 브릭은 어떻게 얻나요? (본작 핵심 변경점!)</div>
+        <ul style="margin:6px 0 0; padding-left:18px;">
+          <li><strong>골드 브릭 → 황금 '스킬 브릭(Skill Bricks)'으로 완전 개편:</strong> 과거 레고 게임처럼 거리에 수백 개씩 숨겨진 전통적인 골드 브릭은 삭제되고, 대신 <strong>총 28개의 황금 스킬 브릭</strong>이 핵심 성장 재화 역할을 합니다.</li>
+          <li><strong>줍는 것이 아니라 '마일스톤 보상'으로 획득:</strong> 스킬 브릭은 바닥에서 줍는 아이템이 아니며, 아래 4가지 달성 조건을 만족할 때마다 자동 지급됩니다.</li>
+          <li><strong>⚠️ 99% 멈춤 주의보:</strong> 수집품을 다 모았는데 99%에서 멈추는 가장 흔한 원인은 <strong>획득한 스킬 브릭을 메뉴 스킬 트리 마지막 칸에 사용하지 않고 묵혀둔 경우</strong>입니다!</li>
+          <li><strong>외형 vs 성능 구분:</strong> 126종 배트슈트와 23종 레드 브릭은 <strong>순수 외형(코스메틱)</strong>이며, 실제 스펙을 올려주는 요소는 오직 <strong>① 스킬 브릭(공용 스킬 트리)</strong>과 <strong>② 웨인테크 칩(작업대 장비 48종)</strong>뿐입니다.</li>
+        </ul>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="card">
+          <h3 style="margin:0 0 10px; font-size:0.98rem; color:var(--gold);">🏅 황금 스킬 브릭 (28개) 획득 경로 4가지</h3>
+          <div id="skill-brick-sources"></div>
+          <div class="mission-tip">
+            <strong>🏆 스킬 트리 도전 과제:</strong> 양쪽 트리 1개씩 해금 시 <em>"더 가볍고, 더 빠르고, 더 민첩하게"</em> · 28개 전부 마스터 시 <em>"세상에 스킬 업그레이드라니, 배트맨!"</em> 해금!
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 10px; font-size:0.98rem; color:var(--cyan);">🔧 웨인테크 칩 & 작업대 업그레이드 (총 48종)</h3>
+          <p style="margin:0 0 8px; font-size:0.83rem; color:var(--text-secondary);">
+            <strong>배트맨 16종 + 동료 6인 각 8종 = 총 48종.</strong> 200개 웨인테크 보관함과 스토리·오픈월드 보상(배트코인 등)으로 칩을 모으며, 100% 진행 시 48종 전부 풀업하고도 칩이 남습니다.
+          </p>
+          <div id="workbench-tiers-list"></div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="card">
+          <h3 style="margin:0 0 8px; font-size:0.96rem; color:var(--red-brick);">⚔️ 공용 스킬 트리 — 전투 (Combat · 좌측)</h3>
+          <div id="skill-tree-combat"></div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 8px; font-size:0.96rem; color:var(--emerald);">🧭 공용 스킬 트리 — 탐험 (Exploration · 우측)</h3>
+          <div id="skill-tree-exploration"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <h3 style="margin:0 0 8px; font-size:0.96rem; color:var(--gold);">📍 고담 시티 작업대(Workbench) 전체 위치 5곳</h3>
+        <p style="margin:0 0 10px; font-size:0.82rem; color:var(--text-secondary);">배트케이브로 매번 돌아가지 않아도 아래 5곳 어느 작업대에서나 48종 공용 업그레이드를 바로 적용할 수 있습니다.</p>
+        <div class="table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr><th>작업대</th><th>위치 구역</th><th>상세 안내</th></tr>
+            </thead>
+            <tbody id="workbench-locations-body"></tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- Red Bricks 23 -->
       <div class="section-heading" id="redbricks-section">
         <h2>🟥 레드 브릭 23종 완전 목록 (스토리 14 + 상점 9)</h2>
@@ -460,40 +517,80 @@
          ===================================================================== -->
     <section id="panel-controls" class="tab-panel" role="tabpanel" aria-label="PC 조작법 및 실전 팁">
       <div class="section-heading">
-        <h2>⌨️ PC판 키보드 & 마우스 조작법</h2>
-        <p>모든 키는 [Esc → 옵션 → 마우스 및 키보드]에서 자유롭게 리매핑할 수 있습니다.</p>
+        <h2>🎮 PC판 조작법 (Flydigi Vader 5 Pro & 키보드·마우스)</h2>
+        <p>사용 중인 입력 장치에 맞춰 전환해 확인하세요. 본작은 패드 UI/조작에 최적화되어 있어 Vader 5 Pro 백패들 세팅 시 전투 체감이 극대화됩니다.</p>
       </div>
 
-      <div class="callout emerald">
-        <div class="callout-title">🖥️ PC판 시작 전 필수 설정 3가지</div>
-        <ul style="margin:6px 0 0; padding-left:18px;">
-          <li><strong>키보드 프롬프트 고정 (PC 전용 옵션):</strong> 설정에서 <em>'키보드 프롬프트 우선 표시(Prefer Keyboard Prompts)'</em>를 켜야 컨트롤러 아이콘 대신 키보드 키가 표시됩니다.</li>
-          <li><strong>마우스 측면 버튼 리매핑 추천:</strong> 기본 <kbd>Q</kbd>(장비 퀵파이어)나 <kbd>E</kbd>(카운터)를 마우스 사이드 버튼에 배정하면 아캄식 전투 흐름이 훨씬 쾌적해집니다.</li>
-          <li><strong>감도 & 접근성 설정:</strong> 카메라 감도와 장비 조준 감도를 별도로 낮춰두고, 연타/홀드가 피곤하다면 접근성 메뉴에서 <em>홀드 토글</em>이나 <em>QTE 자동 완료</em>를 켤 수 있습니다.</li>
-        </ul>
+      <div class="filter-row" id="input-mode-tabs" role="tablist" aria-label="입력 장치 선택">
+        <button type="button" class="chip active" data-input-mode="vader">🎮 Vader 5 Pro (맞춤)</button>
+        <button type="button" class="chip" data-input-mode="kbm">⌨️ 키보드 · 마우스</button>
       </div>
 
-      <div class="grid-2">
-        <div>
-          <h3 style="margin:0 0 8px; font-size:0.98rem;">🏃 도보 · 전투 · 탐험 조작</h3>
-          <div class="table-wrap">
-            <table class="guide-table">
-              <thead>
-                <tr><th>동작</th><th>기본 키</th><th>실전 팁</th></tr>
-              </thead>
-              <tbody id="controls-foot-body"></tbody>
-            </table>
-          </div>
+      <!-- Vader 5 Pro Panel -->
+      <div id="controls-vader-panel">
+        <div class="callout emerald">
+          <div class="callout-title">⚡ Flydigi Vader 5 Pro 하드웨어 & Space Station 필수 세팅</div>
+          <ul style="margin:6px 0 0; padding-left:18px;">
+            <li><strong>연결 & 프롬프트:</strong> PC에서는 <strong>2.4GHz 동글(~4ms)</strong> 또는 <strong>USB-C 유선(~3ms)</strong> XInput 모드로 연결하고, 인게임 [옵션]의 <em>'키보드 프롬프트 우선 표시'</em>는 <strong>끄기(OFF)</strong>로 두세요.</li>
+            <li><strong>듀얼 트리거 스위치 활용:</strong> 도보 전투·탐색 때는 <strong>숏 스트로크(마이크로 스위치)</strong>로 LT 조준·RT 그래플 즉응성을 높이고, 배트모빌 드라이빙 트라이얼에서는 <strong>리니어 아날로그</strong>로 전환해 액셀/브레이크를 섬세하게 조절하세요.</li>
+            <li><strong>홀 이펙트 스틱 장력:</strong> 장력 조절 링(40~100gf)을 <strong>50~60gf 중간 텐션</strong>에 맞추면 프리플로우 타겟 전환과 3인칭 카메라 조작이 가장 안정적입니다.</li>
+          </ul>
         </div>
-        <div>
-          <h3 style="margin:0 0 8px; font-size:0.98rem;">🦇 배트모빌 · 차량 조작</h3>
-          <div class="table-wrap">
-            <table class="guide-table">
-              <thead>
-                <tr><th>동작</th><th>기본 키</th><th>실전 팁</th></tr>
-              </thead>
-              <tbody id="controls-vehicle-body"></tbody>
-            </table>
+
+        <h3 style="margin:12px 0 8px; font-size:0.98rem;">🔥 Vader 5 Pro 추가 8버튼 (M1~M4 · LM/RM · C/Z) 추천 매핑</h3>
+        <div class="table-wrap" style="margin-bottom:14px;">
+          <table class="guide-table">
+            <thead>
+              <tr><th>Vader 5 Pro 버튼</th><th>추천 할당 (Space Station)</th><th>전투 · 탐색 체감 효과</th></tr>
+            </thead>
+            <tbody id="vader-mapping-body"></tbody>
+          </table>
+        </div>
+
+        <h3 style="margin:0 0 8px; font-size:0.98rem;">🎮 기본 Xbox / XInput 버튼표 (도보 · 배트모빌)</h3>
+        <div class="table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr><th>동작</th><th>도보 / 전투</th><th>배트모빌 / 차량</th><th>팁</th></tr>
+            </thead>
+            <tbody id="vader-default-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Keyboard & Mouse Panel -->
+      <div id="controls-kbm-panel" style="display:none;">
+        <div class="callout emerald">
+          <div class="callout-title">🖥️ 키보드 & 마우스 플레이 시 필수 설정 3가지</div>
+          <ul style="margin:6px 0 0; padding-left:18px;">
+            <li><strong>키보드 프롬프트 고정 (PC 전용 옵션):</strong> 설정에서 <em>'키보드 프롬프트 우선 표시(Prefer Keyboard Prompts)'</em>를 켜야 컨트롤러 아이콘 대신 키보드 키가 표시됩니다.</li>
+            <li><strong>마우스 측면 버튼 리매핑 추천:</strong> 기본 <kbd>Q</kbd>(장비 퀵파이어)나 <kbd>E</kbd>(카운터)를 마우스 사이드 버튼에 배정하면 아캄식 전투 흐름이 훨씬 쾌적해집니다.</li>
+            <li><strong>감도 & 접근성 설정:</strong> 카메라 감도와 장비 조준 감도를 별도로 낮춰두고, 연타/홀드가 피곤하다면 접근성 메뉴에서 <em>홀드 토글</em>이나 <em>QTE 자동 완료</em>를 켤 수 있습니다.</li>
+          </ul>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3 style="margin:0 0 8px; font-size:0.98rem;">🏃 도보 · 전투 · 탐험 조작</h3>
+            <div class="table-wrap">
+              <table class="guide-table">
+                <thead>
+                  <tr><th>동작</th><th>기본 키</th><th>실전 팁</th></tr>
+                </thead>
+                <tbody id="controls-foot-body"></tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h3 style="margin:0 0 8px; font-size:0.98rem;">🦇 배트모빌 · 차량 조작</h3>
+            <div class="table-wrap">
+              <table class="guide-table">
+                <thead>
+                  <tr><th>동작</th><th>기본 키</th><th>실전 팁</th></tr>
+                </thead>
+                <tbody id="controls-vehicle-body"></tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>
@@ -546,19 +643,54 @@
       </div>
       <div id="difficulties-container" class="grid-2"></div>
 
-      <!-- PC Graphics Optimization & Co-op -->
-      <div class="section-heading">
-        <h2>⚙️ PC판 그래픽 최적화 & 로컬 협동(Co-op) 팁</h2>
-        <p>오픈월드 이동/배트모빌 주행 시 발생하는 스터터링(끊김)을 줄이는 커뮤니티 검증 최적 옵션입니다.</p>
+      <!-- PC Graphics Optimization: RX 9060 XT Dedicated + General -->
+      <div class="section-heading" id="gpu-section">
+        <h2>🔥 AMD Radeon RX 9060 XT (16GB / 8GB) 맞춤 그래픽 & Adrenalin 최적화</h2>
+        <p>본작은 언리얼 엔진 5 + 소프트웨어 레이 트레이싱 기반이라 VRAM(16GB vs 8GB)과 그림자/업스케일링 세팅이 프레임 안정성을 좌우합니다.</p>
       </div>
-      <div class="table-wrap">
+
+      <div class="callout red">
+        <div class="callout-title">⚡ AMD Software: Adrenalin Edition 필수 설정 (RX 9060 XT · RDNA 4)</div>
+        <ul style="margin:6px 0 0; padding-left:18px;">
+          <li><strong>FSR 4 업그레이드 활성화:</strong> 인게임에서 <strong>AMD FSR 3.1 (품질)</strong>을 선택하고, Adrenalin 게임 프로필에서 <strong>FSR 4 업그레이드</strong>를 켜면 RDNA 4 AI 가속기를 활용해 레고 스터드 외곽의 미세한 반짝임(쉬머링)을 극적으로 개선할 수 있습니다.</li>
+          <li><strong>Radeon Anti-Lag 2 켜기 + FreeSync(VRR) 켜기:</strong> Vader 5 Pro 무선 입력 지연을 최소화하고 배트모빌 주행 시 미세 프레임 변동을 매끄럽게 흡수합니다.</li>
+          <li><strong>프레임 생성(FSR FG / AFMF 2.1) 주의:</strong> 120Hz+ 모니터에서 기본 60 FPS 이상 나올 때만 켜세요. <em>다크 나이트·앱솔루트</em>처럼 완벽한 카운터 타이밍이 중요한 난이도에서는 끄고 <strong>60~90 FPS 고정</strong>이 훨씬 쾌적합니다.</li>
+          <li><strong>16GB vs 8GB 핵심 갈림길:</strong> 9060 XT <strong>16GB 모델</strong>은 1440p에서 텍스처 에픽 + RT 켜기가 여유롭지만, <strong>8GB 모델</strong>은 텍스처·레고 메시를 한 단계 낮춰야 오픈월드 주행 스터터링이 사라집니다! (NVMe SSD 설치 필수)</li>
+        </ul>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:14px;">
         <table class="guide-table">
           <thead>
-            <tr><th>그래픽 항목</th><th>추천 설정</th><th>이유 / 체감 효과</th></tr>
+            <tr>
+              <th>그래픽 항목</th>
+              <th>RX 9060 XT 16GB (1440p 추천)</th>
+              <th>RX 9060 XT 8GB (1080p/1440p)</th>
+              <th>체감 효과 & 이유</th>
+            </tr>
           </thead>
-          <tbody id="pc-graphics-body"></tbody>
+          <tbody id="rx9060xt-body"></tbody>
         </table>
       </div>
+
+      <details class="chapter-block" style="margin-bottom:12px;">
+        <summary class="chapter-summary">
+          <div class="chapter-summary-left">
+            <span class="chapter-title">⚙️ 일반 PC 공용 그래픽 최적화 기준표 펼쳐보기 (NVIDIA / 기타 GPU 참고)</span>
+          </div>
+          <span class="chapter-chevron" aria-hidden="true">▾</span>
+        </summary>
+        <div class="chapter-body" style="padding-top:12px;">
+          <div class="table-wrap">
+            <table class="guide-table">
+              <thead>
+                <tr><th>그래픽 항목</th><th>추천 설정</th><th>이유 / 체감 효과</th></tr>
+              </thead>
+              <tbody id="pc-graphics-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
       <div class="callout cyan" style="margin-top:12px;">
         <div class="callout-title">🎮 2인 로컬 협동 & Steam Remote Play Together 팁</div>
         <ul style="margin:6px 0 0; padding-left:18px;">
