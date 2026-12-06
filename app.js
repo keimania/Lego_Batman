@@ -195,20 +195,50 @@
   }
 
   function renderUpgradeSystem() {
-    const srcEl = document.getElementById("skill-brick-sources");
+    const gbEl = document.getElementById("goldbrick-checklist-container");
+    const orderEl = document.getElementById("skill-build-order-container");
     const wtTiersEl = document.getElementById("workbench-tiers-list");
+    const bmWbBody = document.getElementById("batman-workbench-body");
     const combatEl = document.getElementById("skill-tree-combat");
     const exploreEl = document.getElementById("skill-tree-exploration");
     const wbLocBody = document.getElementById("workbench-locations-body");
 
-    if (srcEl && DATA.skillBrickSources) {
-      srcEl.innerHTML = DATA.skillBrickSources
+    if (gbEl && DATA.goldBrickChecklist) {
+      gbEl.innerHTML = DATA.goldBrickChecklist
+        .map((item) => {
+          const checked = isChecked(item.id);
+          return `
+            <article class="batcave-item${checked ? " checked" : ""}" id="${esc(item.id)}" data-item-id="${esc(item.id)}">
+              <label class="check-wrap" aria-label="${esc(item.title)} 체크">
+                <input type="checkbox" class="check-input" data-check-id="${esc(item.id)}" ${checked ? "checked" : ""}>
+              </label>
+              <div style="min-width:0; flex:1;">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:3px;">
+                  <span class="badge gold">${esc(item.stage)}</span>
+                  <span class="badge emerald">${esc(item.reward)}</span>
+                </div>
+                <div class="batcave-title">${esc(item.title)}</div>
+                <p class="batcave-desc">${esc(item.howTo)}</p>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    if (orderEl && DATA.skillBuildOrder) {
+      orderEl.innerHTML = DATA.skillBuildOrder
         .map(
-          (s) => `
-          <div style="margin-bottom:9px;">
-            <strong style="font-size:0.86rem; color:var(--text-primary);">${esc(s.title)}</strong>
-            <p style="margin:2px 0 0; font-size:0.81rem; color:var(--text-secondary);">${esc(s.desc)}</p>
-          </div>
+          (step) => `
+          <article class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+              <h3 style="margin:0; font-size:0.96rem; font-weight:900;">${esc(step.phase)}</h3>
+              <span class="badge ${esc(step.color)}">${esc(step.timing)}</span>
+            </div>
+            <ul class="char-gadget-list">
+              ${step.order.map((line) => `<li>${esc(line)}</li>`).join("")}
+            </ul>
+          </article>
         `
         )
         .join("");
@@ -218,15 +248,39 @@
       wtTiersEl.innerHTML = DATA.workbenchTiers
         .map(
           (t) => `
-          <div style="margin-bottom:10px; padding:9px 10px; border-radius:8px; background:var(--bg-elevated); border:1px solid var(--border-subtle);">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
-              <strong style="font-size:0.86rem;">${esc(t.tier)}</strong>
+          <article class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+              <strong style="font-size:0.9rem;">${esc(t.tier)}</strong>
               <span class="badge ${esc(t.color)}">${esc(t.badge)}</span>
             </div>
             <p style="margin:0; font-size:0.81rem; color:var(--text-secondary);">${esc(t.desc)}</p>
-          </div>
+          </article>
         `
         )
+        .join("");
+    }
+
+    if (bmWbBody && DATA.batmanWorkbench16) {
+      bmWbBody.innerHTML = DATA.batmanWorkbench16
+        .map((item) => {
+          const pColor =
+            item.priority === "1순위"
+              ? "emerald"
+              : item.priority === "2순위"
+              ? "gold"
+              : item.priority === "기본"
+              ? "neutral"
+              : "cyan";
+          return `
+            <tr>
+              <td><span class="badge ${pColor}">${esc(item.priority)}</span></td>
+              <td><span class="badge neutral">${esc(item.tool)}</span></td>
+              <td><strong>${esc(item.name)}</strong></td>
+              <td><span class="badge gold">${esc(item.cost)}</span></td>
+              <td>${esc(item.desc)}</td>
+            </tr>
+          `;
+        })
         .join("");
     }
 
@@ -237,7 +291,7 @@
           <div style="padding:7px 0; border-bottom:1px solid var(--border-subtle);">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <strong style="font-size:0.85rem;">${esc(sk.name)}</strong>
-              <span class="badge gold">${esc(sk.cost)}</span>
+              <span class="badge gold">${esc(sk.tier || "1 브릭")}</span>
             </div>
             <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-secondary);">${esc(sk.desc)}</p>
           </div>
@@ -712,6 +766,8 @@
     const doneMissions = allMissions.filter((m) => isChecked(m.id)).length;
     const doneRedBricks = DATA.redBricks.filter((rb) => isChecked(rb.id)).length;
     const doneDistricts = DATA.districts.filter((d) => isChecked(d.id)).length;
+    const gbList = DATA.goldBrickChecklist || [];
+    const doneGb = gbList.filter((gb) => isChecked(gb.id)).length;
     const batcaveList = DATA.batcaveCollectibles || [];
     const doneBatcave = batcaveList.filter((bc) => isChecked(bc.id)).length;
     const doneLore = DATA.loreItems.filter((l) => isChecked(l.id)).length;
@@ -720,9 +776,10 @@
       allMissions.length +
       DATA.redBricks.length +
       DATA.districts.length +
+      gbList.length +
       batcaveList.length +
       DATA.loreItems.length;
-    const doneAll = doneMissions + doneRedBricks + doneDistricts + doneBatcave + doneLore;
+    const doneAll = doneMissions + doneRedBricks + doneDistricts + doneGb + doneBatcave + doneLore;
     const pct = totalAll > 0 ? Math.round((doneAll / totalAll) * 100) : 0;
 
     const setTxt = (id, text) => {
@@ -734,6 +791,7 @@
     setTxt("count-missions", `${doneMissions} / ${allMissions.length}`);
     setTxt("count-redbricks", `${doneRedBricks} / ${DATA.redBricks.length}`);
     setTxt("count-districts", `${doneDistricts} / ${DATA.districts.length}`);
+    setTxt("count-goldbricks", `${doneGb} / ${gbList.length}`);
     setTxt("count-batcave", `${doneBatcave} / ${batcaveList.length}`);
     setTxt("count-lore", `${doneLore} / ${DATA.loreItems.length}`);
 
@@ -862,13 +920,31 @@
         text: `${ref.domain} ${ref.desc}`,
       });
     });
-    (DATA.skillBrickSources || []).forEach((s) => {
+    (DATA.goldBrickChecklist || []).forEach((g) => {
       idx.push({
         tab: "collectibles",
-        targetId: "upgrade-guide-section",
-        category: "골드 브릭 · 스킬 브릭",
-        title: s.title,
-        text: `골드 브릭 스킬 브릭 업그레이드 ${s.desc}`,
+        targetId: g.id,
+        category: `골드 브릭 · ${g.stage}`,
+        title: `${g.title} (${g.reward})`,
+        text: `골드 브릭 스킬 브릭 획득 공략 ${g.howTo}`,
+      });
+    });
+    (DATA.skillBuildOrder || []).forEach((b) => {
+      idx.push({
+        tab: "collectibles",
+        targetId: "skill-tech-section",
+        category: "효율 스킬 테크",
+        title: `${b.phase} (${b.timing})`,
+        text: `스킬 테크 순서 추천 ${b.order.join(" ")}`,
+      });
+    });
+    (DATA.batmanWorkbench16 || []).forEach((w) => {
+      idx.push({
+        tab: "collectibles",
+        targetId: "workbench-tech-section",
+        category: `작업대 · ${w.priority}`,
+        title: `${w.name} [${w.cost}]`,
+        text: `배트맨 작업대 웨인테크 칩 ${w.tool} ${w.desc}`,
       });
     });
     (DATA.skillTreeCombat || []).concat(DATA.skillTreeExploration || []).forEach((sk) => {
